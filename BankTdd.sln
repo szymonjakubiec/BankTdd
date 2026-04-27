@@ -5,11 +5,11 @@ VisualStudioVersion = 17.14.36804.6
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankTdd", "BankTdd\BankTdd.csproj", "{A8970ED3-8FBB-4EDB-AC18-672008CD2070}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankTdd.Core", "BankTdd.Domain\BankTdd.Core.csproj", "{BAB17DCD-B911-4203-85C5-7B742355BB86}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankTdd.UnitTests", "BankTdd.UnitTests\BankTdd.UnitTests.csproj", "{85960173-E79C-4280-9B59-3437709C6D2F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankTdd.Api", "BankTdd.Api\BankTdd.Api.csproj", "{F1D9CA4A-3AF0-4EBC-9AFC-75E254D57BF5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankTdd.Core", "BankTdd.Core\BankTdd.Core.csproj", "{3DFA05CF-9A1A-4EAB-A023-2A3480B06443}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,10 +21,6 @@ Global
 		{A8970ED3-8FBB-4EDB-AC18-672008CD2070}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A8970ED3-8FBB-4EDB-AC18-672008CD2070}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A8970ED3-8FBB-4EDB-AC18-672008CD2070}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BAB17DCD-B911-4203-85C5-7B742355BB86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BAB17DCD-B911-4203-85C5-7B742355BB86}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BAB17DCD-B911-4203-85C5-7B742355BB86}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BAB17DCD-B911-4203-85C5-7B742355BB86}.Release|Any CPU.Build.0 = Release|Any CPU
 		{85960173-E79C-4280-9B59-3437709C6D2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{85960173-E79C-4280-9B59-3437709C6D2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{85960173-E79C-4280-9B59-3437709C6D2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -33,6 +29,10 @@ Global
 		{F1D9CA4A-3AF0-4EBC-9AFC-75E254D57BF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F1D9CA4A-3AF0-4EBC-9AFC-75E254D57BF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F1D9CA4A-3AF0-4EBC-9AFC-75E254D57BF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DFA05CF-9A1A-4EAB-A023-2A3480B06443}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DFA05CF-9A1A-4EAB-A023-2A3480B06443}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DFA05CF-9A1A-4EAB-A023-2A3480B06443}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DFA05CF-9A1A-4EAB-A023-2A3480B06443}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

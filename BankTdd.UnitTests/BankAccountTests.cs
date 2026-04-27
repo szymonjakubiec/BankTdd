@@ -1,4 +1,6 @@
-﻿namespace BankTdd.UnitTests
+﻿using BankTdd.Core;
+
+namespace BankTdd.UnitTests
 {
     public class BankAccountTests
     {
