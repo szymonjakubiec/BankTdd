@@ -1,0 +1,6 @@
+# Ignore hidden Visual Studio folder 
+.vs/
+
+# Ignore compilation results
+bin/
+obj/
