@@ -4,3 +4,5 @@
 # Ignore compilation results
 bin/
 obj/
+
+packages/
