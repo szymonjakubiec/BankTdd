@@ -18,15 +18,16 @@ namespace BankTdd.UnitTests.Admin
         {
             _clientRepositoryMock = new Mock<IClientRepository>();
             _clientService = new ClientService(_clientRepositoryMock.Object); // .Object - referencing false object
-            
+
         }
         [Fact]
         public void AddClient_ShouldAddValidClientToList()
         {
             // Arrange
-            var client = new Client { 
+            var client = new Client
+            {
                 Id = 1,
-                Name = "John Biden" 
+                Name = "John Biden"
             };
             // Act
             _clientService.AddClient(client);
@@ -35,20 +36,51 @@ namespace BankTdd.UnitTests.Admin
         }
 
         [Fact]
+        public void AddClient_ShouldThrowException_WhenNameIsNull()
+        {
+            // Arrange
+            Client client = new Client
+            {
+                Id = 1,
+                Name = ""
+            }; ;
+            // Act & Assert
+            Assert.Throws<ArgumentNullException>(() => _clientService.AddClient(client));
+            _clientRepositoryMock.Verify(repo => repo.AddClient(It.IsAny<Client>()), Times.Never);
+        }
+
+        [Fact]
         public void RemoveClient_ShouldRemoveClientFromList()
         {
             var id = 1;
             // Arrange
-            var existingClient = new Client { 
-                Id = id, 
-                Name = "John Biden" 
+            var existingClient = new Client
+            {
+                Id = id,
+                Name = "John Biden"
             };
 
-            _clientRepositoryMock.Setup(repo => repo.GetClient(id)).Returns(existingClient);
+            _clientRepositoryMock.Setup(repo => repo.GetClient(existingClient.Id)).Returns(existingClient);
             // Act
             _clientService.RemoveClient(existingClient);
             // Assert
             _clientRepositoryMock.Verify(repo => repo.RemoveClient(existingClient), Times.Once);
+        }
+
+        [Fact]
+        public void RemoveClient_ShouldThrowException_WhenClientDoesNotExist()
+        {
+            var id = 999;
+            // Arrange
+            var nonExistingClient = new Client
+            {
+                Id = id,
+                Name = "Non Existing Client"
+            };
+            _clientRepositoryMock.Setup(repo => repo.GetClient(nonExistingClient.Id)).Returns((Client)null);
+            // Act & Assert
+            Assert.Throws<ArgumentNullException>(() => _clientService.RemoveClient(nonExistingClient));
+            _clientRepositoryMock.Verify(repo => repo.RemoveClient(nonExistingClient), Times.Never);
         }
     }
 }
