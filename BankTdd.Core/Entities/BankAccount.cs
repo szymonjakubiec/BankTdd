@@ -31,6 +31,7 @@ namespace BankTdd.Core.Entities
             OperationHistory.Add(new Operation
             {
                 Amount = amount,
+                BankAccountNumber = Number,
                 Date = DateTime.Now,
                 Type = "Deposit"
             });
@@ -49,6 +50,13 @@ namespace BankTdd.Core.Entities
                 Principal = principal,
                 BankAccountNumber = Number,
                 InterestRate = interestRate
+            });
+            OperationHistory.Add(new Operation
+            {
+                Amount = principal,
+                BankAccountNumber = Number,
+                Date = DateTime.Now,
+                Type = "Loan"
             });
         }
     }

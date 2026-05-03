@@ -32,6 +32,19 @@ namespace BankTdd.Core
             return _repository.GetClient(id);
         }
 
+        public Client GetClientOperationHistory(int id)
+        {
+            var client = _repository.GetClient(id);
+            if (client == null)
+            {
+                throw new ArgumentNullException(nameof(client), "Client cannot be null.");
+            }
+            client.BankAccountList.ForEach(account =>
+            {
+                account.OperationHistory = account.OperationHistory.OrderByDescending(op => op.Date).ToList();
+            });
+            return client;
+        }
         public void RemoveClient(Client client)
         {
             if (_repository.GetClient(client.Id) == null)
