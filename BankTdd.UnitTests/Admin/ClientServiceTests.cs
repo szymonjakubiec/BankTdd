@@ -1,4 +1,5 @@
 ﻿using BankTdd.Core;
+using BankTdd.Core.Entities;
 using BankTdd.Core.Interface;
 using Moq;
 using System;
@@ -18,8 +19,8 @@ namespace BankTdd.UnitTests.Admin
         {
             _clientRepositoryMock = new Mock<IClientRepository>();
             _clientService = new ClientService(_clientRepositoryMock.Object); // .Object - referencing false object
-
         }
+
         [Fact]
         public void AddClient_ShouldAddValidClientToList()
         {
@@ -27,7 +28,7 @@ namespace BankTdd.UnitTests.Admin
             var client = new Client
             {
                 Id = 1,
-                Name = "John Biden"
+                Name = "John Biden",                
             };
             // Act
             _clientService.AddClient(client);

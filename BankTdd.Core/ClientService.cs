@@ -1,4 +1,5 @@
-﻿using BankTdd.Core.Interface;
+﻿using BankTdd.Core.Entities;
+using BankTdd.Core.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,7 @@ namespace BankTdd.Core
 
         public ClientService(IClientRepository repository)
         {
-            this._repository = repository;
+            _repository = repository;
         }
 
         public void AddClient(Client client)
